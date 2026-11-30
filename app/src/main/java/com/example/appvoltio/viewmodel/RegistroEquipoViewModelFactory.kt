@@ -3,17 +3,11 @@ package com.example.appvoltio.viewmodel
 import android.app.Application
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.appvoltio.data.AppDatabase
-import com.example.appvoltio.repository.EquipoRepository
+import com.example.appvoltio.data.Dependencias
 
-class RegistroEquipoViewModelFactory(app: Application) : ViewModelProvider.Factory {
-
-    private val repository  by lazy {
-        val dao = AppDatabase.obtener(app).equipoDao()
-        EquipoRepository(dao)
-    }
+class RegistroEquipoViewModelFactory(private val app: Application) : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T =
-        RegistroEquipoViewModel(repository) as T
+        RegistroEquipoViewModel(Dependencias.equipoRepository(app)) as T
 }
