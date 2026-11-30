@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.appvoltio.ui.components.MensajeError
 import com.example.appvoltio.viewmodel.ListaEquiposViewModel
 
 @Composable
@@ -56,6 +57,8 @@ fun ListaEquiposScreen(
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+
+        MensajeError(estado.error)
 
         Box(
             modifier = Modifier
