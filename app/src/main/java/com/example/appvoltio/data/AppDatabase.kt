@@ -6,16 +6,13 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.appvoltio.model.Equipo
 import com.example.appvoltio.model.Prueba
-import com.example.appvoltio.model.Usuario
 
-@Database(entities = [Equipo::class, Prueba::class, Usuario::class], version = 4, exportSchema = false)
-
+@Database(entities = [Equipo::class, Prueba::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun equipoDao(): EquipoDao
-    abstract fun pruebaDao(): PruebaDao
 
-    abstract fun usuarioDao(): UsuarioDao
+    abstract fun pruebaDao(): PruebaDao
 
     companion object {
         @Volatile
