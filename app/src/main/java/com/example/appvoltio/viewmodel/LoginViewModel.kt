@@ -2,6 +2,7 @@ package com.example.appvoltio.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.appvoltio.repository.Resultado
 import com.example.appvoltio.repository.UsuarioRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,10 +14,6 @@ class LoginViewModel(private val repository: UsuarioRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
-
-    init {
-        viewModelScope.launch { repository.crearAdministradorInicial() }
-    }
 
     fun onUsuarioChange(valor: String) {
         _uiState.update {
@@ -45,14 +42,14 @@ class LoginViewModel(private val repository: UsuarioRepository) : ViewModel() {
 
         val estado = _uiState.value
         viewModelScope.launch {
-            val usuario = repository.autenticar(estado.usuario.trim(), estado.clave)
-            if (usuario == null) {
-                _uiState.update {
-                    it.copy(errores = it.errores.copy(general = "Usuario o contraseña incorrectos"))
+            when (val resultado = repository.login(estado.usuario.trim(), estado.clave)) {
+                is Resultado.Exito -> {
+                    _uiState.value = LoginUiState()
+                    alIngresar(resultado.dato.esAdmin)
                 }
-            } else {
-                _uiState.value = LoginUiState()
-                alIngresar(usuario.esAdmin)
+                is Resultado.Error -> _uiState.update {
+                    it.copy(errores = it.errores.copy(general = resultado.mensaje))
+                }
             }
         }
     }
