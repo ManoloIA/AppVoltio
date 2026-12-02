@@ -27,12 +27,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.appvoltio.ui.components.MensajeError
 import com.example.appvoltio.viewmodel.NuevaPruebaViewModel
 
 @Composable
 fun NuevaPruebaScreen(
     viewModel: NuevaPruebaViewModel,
-    onGuardado: () -> Unit = {}
+    onGuardado: (Int) -> Unit = {}
 ) {
     val estado by viewModel.uiState.collectAsState()
 
@@ -43,7 +44,7 @@ fun NuevaPruebaScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Nueva prueba",
+            text = if (estado.pruebaId == null) "Nueva prueba" else "Editar prueba",
             style = MaterialTheme.typography.headlineSmall
         )
 
@@ -78,15 +79,21 @@ fun NuevaPruebaScreen(
         )
 
         Text(
-            text = "La fecha y la hora se registran automáticamente al guardar.",
+            text = if (estado.pruebaId == null) {
+                "La fecha y la hora se registran automáticamente al guardar."
+            } else {
+                "La fecha y la hora originales de la medición se conservan."
+            },
             style = MaterialTheme.typography.bodySmall
         )
+
+        MensajeError(estado.errores.general)
 
         Button(
             onClick = { viewModel.guardar(onGuardado) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Guardar prueba")
+            Text(if (estado.pruebaId == null) "Guardar prueba" else "Guardar cambios")
         }
     }
 }

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.example.appvoltio.ui.components.ImagenInteligente
+import com.example.appvoltio.ui.components.MensajeError
 import com.example.appvoltio.viewmodel.RegistroEquipoViewModel
 import java.io.File
 
@@ -110,7 +111,7 @@ fun RegistroEquipoScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Registrar equipo",
+            text = if (estado.equipoId == null) "Registrar equipo" else "Editar equipo",
             style = MaterialTheme.typography.headlineSmall
         )
 
@@ -253,11 +254,13 @@ fun RegistroEquipoScreen(
             }
         }
 
+        MensajeError(estado.errores.general)
+
         Button(
             onClick = { viewModel.guardar(onGuardado) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Guardar equipo")
+            Text(if (estado.equipoId == null) "Guardar equipo" else "Guardar cambios")
         }
     }
 }

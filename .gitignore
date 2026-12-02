@@ -14,3 +14,6 @@
 .cxx
 local.properties
 .idea/
+# Microservicios (Spring Boot)
+backend/**/target/
+backend/**/data/

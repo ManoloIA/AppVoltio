@@ -22,6 +22,7 @@ fun InicioScreen(
     onRegistrarEquipo: () -> Unit,
     onNuevaPrueba: () -> Unit,
     onCrearUsuario: () -> Unit,
+    onAdministrarUsuarios: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
     Column(
@@ -61,6 +62,11 @@ fun InicioScreen(
                 titulo = "Crear usuario",
                 descripcion = "Crea la cuenta de un técnico de terreno",
                 onClick = onCrearUsuario
+            )
+            TarjetaAccion(
+                titulo = "Administrar usuarios",
+                descripcion = "Consulta, edita o elimina las cuentas de los técnicos",
+                onClick = onAdministrarUsuarios
             )
         }
 

@@ -11,5 +11,6 @@ data class CrearUsuarioUiState(
 data class CrearUsuarioErrores(
     val usuario: String? = null,
     val clave: String? = null,
-    val confirmarClave: String? = null
+    val confirmarClave: String? = null,
+    val general: String? = null
 )

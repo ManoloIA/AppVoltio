@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.appvoltio.ui.components.CampoClave
+import com.example.appvoltio.ui.components.MensajeError
 import com.example.appvoltio.viewmodel.CrearUsuarioViewModel
 
 @Composable
@@ -96,6 +97,8 @@ fun CrearUsuarioScreen(
                 )
             }
         }
+
+        MensajeError(estado.errores.general)
 
         Button(
             onClick = { viewModel.crear() },

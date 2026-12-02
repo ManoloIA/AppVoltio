@@ -1,18 +1,12 @@
 package com.example.appvoltio.viewmodel
 
-import android.app.Application
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.appvoltio.data.AppDatabase
-import com.example.appvoltio.repository.UsuarioRepository
+import com.example.appvoltio.data.Dependencias
 
-class LoginViewModelFactory(app: Application) : ViewModelProvider.Factory {
-
-    private val repository by lazy {
-        UsuarioRepository(AppDatabase.obtener(app).usuarioDao())
-    }
+class LoginViewModelFactory : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T =
-        LoginViewModel(repository) as T
+        LoginViewModel(Dependencias.usuarioRepository()) as T
 }

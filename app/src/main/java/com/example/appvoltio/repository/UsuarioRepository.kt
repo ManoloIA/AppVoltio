@@ -1,26 +1,31 @@
 package com.example.appvoltio.repository
 
-import com.example.appvoltio.data.UsuarioDao
+import com.example.appvoltio.data.remote.ActualizarUsuarioRequest
+import com.example.appvoltio.data.remote.LoginRequest
+import com.example.appvoltio.data.remote.UsuarioRequest
+import com.example.appvoltio.data.remote.UsuariosApi
+import com.example.appvoltio.data.remote.aModelo
 import com.example.appvoltio.model.Usuario
 
-class UsuarioRepository(private val usuarioDao: UsuarioDao) {
+class UsuarioRepository(private val api: UsuariosApi) {
 
-    suspend fun crearAdministradorInicial() {
-        if (usuarioDao.contar() == 0) {
-            usuarioDao.insertar(Usuario(usuario = "admin", clave = "admin123", esAdmin = true))
-        }
+    suspend fun login(usuario: String, clave: String): Resultado<Usuario> = llamadaSegura {
+        api.login(LoginRequest(usuario, clave)).aModelo()
     }
 
-    suspend fun existe(nombre: String): Boolean {
-        return usuarioDao.buscarPorNombre(nombre) != null
+    suspend fun listar(): Resultado<List<Usuario>> = llamadaSegura {
+        api.listar().map { it.aModelo() }
     }
 
-    suspend fun guardar(usuario: Usuario) {
-        usuarioDao.insertar(usuario)
+    suspend fun crear(usuario: String, clave: String): Resultado<Usuario> = llamadaSegura {
+        api.crear(UsuarioRequest(usuario, clave)).aModelo()
     }
 
-    suspend fun autenticar(nombre: String, clave: String): Usuario? {
-        val encontrado = usuarioDao.buscarPorNombre(nombre)
-        return if (encontrado != null && encontrado.clave == clave) encontrado else null
+    suspend fun actualizar(id: Int, usuario: String, clave: String?): Resultado<Usuario> = llamadaSegura {
+        api.actualizar(id, ActualizarUsuarioRequest(usuario, clave)).aModelo()
+    }
+
+    suspend fun eliminar(id: Int): Resultado<Unit> = llamadaSegura {
+        api.eliminar(id)
     }
 }
