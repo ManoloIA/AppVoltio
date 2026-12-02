@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Datos de la llave de firma (keystore.properties en la raíz del proyecto)
+
 val keystoreProperties = Properties().apply {
     val archivo = rootProject.file("keystore.properties")
     if (archivo.exists()) {

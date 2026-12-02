@@ -7,7 +7,7 @@ import com.example.appvoltio.repository.EquipoRepository
 import com.example.appvoltio.repository.PruebaRepository
 import com.example.appvoltio.repository.UsuarioRepository
 
-/** Punto único donde se arman los repositorios con su base de datos local y su API remota. */
+
 object Dependencias {
 
     fun equipoRepository(app: Application) =

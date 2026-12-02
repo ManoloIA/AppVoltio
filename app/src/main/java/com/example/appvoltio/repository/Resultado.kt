@@ -21,10 +21,7 @@ enum class TipoError {
 
 private data class ErrorServidor(val mensaje: String? = null)
 
-/**
- * Ejecuta una llamada al servidor y convierte las excepciones de red en un [Resultado.Error],
- * para que los ViewModel nunca se caigan por un problema de conexión.
- */
+
 suspend fun <T> llamadaSegura(bloque: suspend () -> T): Resultado<T> {
     return try {
         Resultado.Exito(bloque())

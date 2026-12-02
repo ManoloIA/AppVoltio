@@ -27,7 +27,7 @@ class ListaEquiposViewModel(private val repository: EquipoRepository) : ViewMode
         }
     }
 
-    /** Pide los equipos al servidor y actualiza la copia local. */
+
     fun cargar() {
         viewModelScope.launch {
             when (val resultado = repository.refrescar()) {

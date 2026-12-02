@@ -11,7 +11,7 @@ sealed class ClimaUiState {
     data class NoDisponible(val mensaje: String) : ClimaUiState()
 }
 
-/** Consulta el clima del lugar del equipo (API externa) y lo convierte en estado de pantalla. */
+
 suspend fun obtenerClimaUi(equipo: Equipo?, climaRepository: ClimaRepository): ClimaUiState {
     val latitud = equipo?.latitud
     val longitud = equipo?.longitud

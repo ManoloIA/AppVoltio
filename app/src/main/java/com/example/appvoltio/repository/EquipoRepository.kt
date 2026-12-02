@@ -7,11 +7,7 @@ import com.example.appvoltio.data.remote.aEntidad
 import com.example.appvoltio.model.Equipo
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Los equipos viven en el microservicio (fuente de verdad) y Room guarda una copia local
- * que alimenta la interfaz. Cada operación se envía primero al servidor y, si resulta bien,
- * se refleja en Room.
- */
+
 class EquipoRepository(
     private val equipoDao: EquipoDao,
     private val api: EquiposApi

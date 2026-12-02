@@ -9,10 +9,7 @@ data class ComparacionPrueba(
     val diferencia: Double
 )
 
-/**
- * Compara una prueba con la anterior que tenga la misma unidad.
- * La lista debe venir ordenada de la más reciente a la más antigua.
- */
+
 fun calcularComparacion(
     lista: List<Prueba>,
     actual: Prueba? = lista.firstOrNull()

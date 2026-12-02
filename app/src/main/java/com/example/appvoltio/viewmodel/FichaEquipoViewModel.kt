@@ -44,7 +44,7 @@ class FichaEquipoViewModel(
         refrescar()
     }
 
-    /** Pide las pruebas del equipo al servidor y consulta el clima de su ubicación. */
+
     fun refrescar() {
         viewModelScope.launch {
             val resultado = pruebaRepository.refrescarDeEquipo(equipoId)

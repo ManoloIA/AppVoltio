@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.appvoltio.viewmodel.ClimaUiState
 
-/** Muestra el clima del lugar del equipo, obtenido desde la API externa Open-Meteo. */
+
 @Composable
 fun TarjetaClima(estado: ClimaUiState, modifier: Modifier = Modifier) {
     Card(modifier = modifier.fillMaxWidth()) {

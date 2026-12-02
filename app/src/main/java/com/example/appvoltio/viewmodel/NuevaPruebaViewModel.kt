@@ -14,10 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Sirve para registrar una prueba nueva (pruebaId = null) o para editar una existente.
- * Al editar se conservan la fecha y la hora originales de la medición.
- */
+
 class NuevaPruebaViewModel(
     private val equipoId: Int,
     private val pruebaId: Int?,

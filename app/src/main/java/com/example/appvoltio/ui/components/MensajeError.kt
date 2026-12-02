@@ -14,7 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/** Mensaje de error con ícono de advertencia que aparece y desaparece con animación. */
+
 @Composable
 fun MensajeError(mensaje: String?, modifier: Modifier = Modifier) {
     AnimatedVisibility(visible = mensaje != null, modifier = modifier) {

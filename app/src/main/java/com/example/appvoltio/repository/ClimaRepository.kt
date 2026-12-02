@@ -4,7 +4,7 @@ import com.example.appvoltio.data.remote.ClimaApi
 import com.example.appvoltio.model.Clima
 import kotlin.math.roundToInt
 
-/** Consume la API externa Open-Meteo para conocer el clima del lugar donde está el equipo. */
+
 class ClimaRepository(private val api: ClimaApi) {
 
     suspend fun obtener(latitud: Double, longitud: Double): Resultado<Clima> = llamadaSegura {
